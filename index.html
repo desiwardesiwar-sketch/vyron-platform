@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYRON — Solve Together</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#080d19;color:#fff}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202b40}
+.logo{font-size:28px;font-weight:900;color:#55aaff;letter-spacing:3px}
+.hero{text-align:center;padding:75px 20px 45px}
+.hero h1{font-size:clamp(38px,7vw,65px);margin:0 0 18px}
+.hero h1 span{color:#55aaff}
+.hero p{color:#b6c4d9;font-size:17px;line-height:1.7}
+main{max-width:850px;margin:auto;padding:20px}
+.panel{background:#111b2d;border:1px solid #273a58;padding:25px;border-radius:16px;margin-bottom:25px}
+h2{margin-top:0}
+input,textarea,select{width:100%;padding:14px;margin:9px 0 15px;border-radius:8px;border:1px solid #354764;background:#091322;color:white;font-size:15px}
+textarea{min-height:110px;resize:vertical}
+button{background:#1687ee;color:white;padding:14px 22px;border:0;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer}
+button:hover{background:#0868c4}
+.problem{background:#0a1425;border:1px solid #263a55;padding:18px;border-radius:10px;margin-top:15px}
+.problem h3{color:#64b5ff}
+.muted{color:#9aabc1;font-size:14px}
+footer{text-align:center;padding:30px;color:#8594aa}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">VYRON</div>
+<div>People + Businesses</div>
+</header>
+<section class="hero">
+<h1>Every problem deserves <span>a solution.</span></h1>
+<p>Connect with people and businesses. Share challenges.<br>Discover opportunities. Solve problems together.</p>
+</section>
+<main>
+<section class="panel">
+<h2>Share a problem</h2>
+<p class="muted">Tell the VYRON community what you need help solving.</p>
+<form id="problemForm">
+<label>Problem title</label>
+<input id="title" required maxlength="100" placeholder="What do you need help with?">
+<label>Explain your problem</label>
+<textarea id="description" required maxlength="1000" placeholder="Describe the challenge..."></textarea>
+<label>Category</label>
+<select id="category">
+<option>Technology</option>
+<option>Business</option>
+<option>Education</option>
+<option>Daily Life</option>
+<option>Other</option>
+</select>
+<button type="submit">Publish Problem</button>
+</form>
+</section>
+<section class="panel">
+<h2>Community problems</h2>
+<p class="muted">Discover what people and businesses need help with.</p>
+<div id="problems"><p class="muted">No problems published yet. Be the first!</p></div>
+</section>
+</main>
+<footer>VYRON © 2026 — Build solutions together.</footer>
+<script>
+const form=document.getElementById("problemForm");
+const problems=document.getElementById("problems");
+function loadProblems(){
+const items=JSON.parse(localStorage.getItem("vyronProblems")||"[]");
+problems.innerHTML="";
+if(!items.length){problems.innerHTML='<p class="muted">No problems published yet. Be the first!</p>';return;}
+items.forEach(item=>{
+const card=document.createElement("article");
+card.className="problem";
+const heading=document.createElement("h3");
+heading.textContent=item.title;
+const description=document.createElement("p");
+description.textContent=item.description;
+const category=document.createElement("p");
+category.className="muted";
+category.textContent="Category: "+item.category;
+card.append(heading,description,category);
+problems.appendChild(card);
+});
+}
+form.addEventListener("submit",function(event){
+event.preventDefault();
+const items=JSON.parse(localStorage.getItem("vyronProblems")||"[]");
+items.unshift({
+title:document.getElementById("title").value.trim(),
+description:document.getElementById("description").value.trim(),
+category:document.getElementById("category").value
+});
+localStorage.setItem("vyronProblems",JSON.stringify(items));
+form.reset();
+loadProblems();
+alert("Your problem has been published on this browser!");
+});
+loadProblems();
+</script>
+</body>
+</html>
